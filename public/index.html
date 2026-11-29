@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Connect, share posts and meet people.">
+  <title>Connectly - Social Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">c</span> connectly</a>
+    <div class="topbar-right">
+      <span id="welcomeText" class="welcome-text">A place to connect</span>
+      <button id="logoutBtn" class="btn btn-ghost hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="authSection" class="auth-layout">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR PEOPLE. YOUR MOMENTS.</span>
+        <h1>Make space for<br><span>good connections.</span></h1>
+        <p>Share what's happening, follow people you like, and join conversations that matter.</p>
+        <div class="hero-points">
+          <div><span>✦</span> Share your everyday moments</div>
+          <div><span>♡</span> Find people with similar interests</div>
+          <div><span>↗</span> Keep the conversation going</div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Log in</button>
+          <button class="auth-tab" data-tab="register">Create account</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <h2>Welcome back</h2>
+          <p class="muted">Log in to see what's new.</p>
+          <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" placeholder="Your password" required></label>
+          <button class="btn btn-primary full" type="submit">Log in <span>→</span></button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Create your account</h2>
+          <p class="muted">It takes less than a minute.</p>
+          <label>Full name<input name="name" type="text" placeholder="Your name" required maxlength="100"></label>
+          <label>Username<input name="username" type="text" placeholder="choose_a_username" required maxlength="50"></label>
+          <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+          <label>Password<input name="password" type="password" placeholder="At least 6 characters" required minlength="6"></label>
+          <button class="btn btn-primary full" type="submit">Create account <span>→</span></button>
+        </form>
+        <p id="authMessage" class="form-message" role="status"></p>
+      </div>
+    </section>
+
+    <section id="appSection" class="app-layout hidden">
+      <aside class="left-sidebar">
+        <div class="side-profile">
+          <div class="avatar avatar-large" id="myAvatar">U</div>
+          <div><strong id="myName">Your name</strong><span id="myUsername">@username</span></div>
+        </div>
+        <nav class="side-nav">
+          <a class="nav-item active" href="#feed"><span>⌂</span> Home feed</a>
+          <a class="nav-item" href="#people"><span>♧</span> Discover people</a>
+          <a class="nav-item" href="#profile"><span>◉</span> My profile</a>
+        </nav>
+        <div class="sidebar-note"><span>✦</span><strong>Stay connected</strong><p>Your next great conversation could start with a simple post.</p></div>
+      </aside>
+
+      <section class="feed-column">
+        <div class="section-heading"><div><span class="eyebrow">THE COMMUNITY</span><h2>Your home feed</h2></div><span class="live-dot">Live community</span></div>
+        <form id="postForm" class="composer">
+          <div class="composer-top"><div class="avatar" id="composerAvatar">U</div><textarea name="content" placeholder="What's on your mind?" maxlength="1000" required></textarea></div>
+          <div class="composer-bottom"><span>Be kind. Keep it positive.</span><button class="btn btn-primary" type="submit">Publish post <span>↗</span></button></div>
+        </form>
+        <div id="feedMessage" class="form-message"></div>
+        <div id="postsContainer" class="posts-list"></div>
+      </section>
+
+      <aside class="right-sidebar">
+        <div class="right-heading"><div><span class="eyebrow">GROW YOUR CIRCLE</span><h3>People to follow</h3></div></div>
+        <div id="suggestions" class="suggestions"><p class="muted">Loading people…</p></div>
+        <div class="right-footer">Connectly <span>·</span> Share a little good</div>
+      </aside>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
