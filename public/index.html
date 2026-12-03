@@ -67,6 +67,7 @@
           <a class="nav-item active" href="#feed"><span>⌂</span> Home feed</a>
           <a class="nav-item" href="#people"><span>♧</span> Discover people</a>
           <a class="nav-item" href="#profile"><span>◉</span> My profile</a>
+          <a class="nav-item" href="#reels"><span>▶</span> Reels</a>
         </nav>
         <div class="sidebar-note"><span>✦</span><strong>Stay connected</strong><p>Your next great conversation could start with a simple post.</p></div>
       </aside>
@@ -79,6 +80,46 @@
         </form>
         <div id="feedMessage" class="form-message"></div>
         <div id="postsContainer" class="posts-list"></div>
+
+<section id="reels" class="reels-section">
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">WATCH & SHARE</span>
+      <h2>Reels</h2>
+    </div>
+  </div>
+
+  <form id="reelForm" class="composer" enctype="multipart/form-data">
+    <h3>Upload a Reel</h3>
+    <label>
+      Select video
+      <input
+        type="file"
+        name="video"
+        accept="video/mp4,video/webm,video/quicktime"
+        required
+      >
+    </label>
+
+    <label>
+      Caption
+      <input
+        type="text"
+        name="caption"
+        placeholder="Write a caption..."
+        maxlength="500"
+      >
+    </label>
+
+    <button class="btn btn-primary" type="submit">
+      Upload Reel ↗
+    </button>
+  </form>
+
+  <div id="reelMessage" class="form-message"></div>
+  <div id="reelsContainer" class="reels-list"></div>
+</section>
+
       </section>
 
       <aside class="right-sidebar">

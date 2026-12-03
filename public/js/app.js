@@ -46,6 +46,7 @@ function showApp(user) {
   $("#composerAvatar").textContent = user.name.charAt(0);
   loadFeed();
   loadSuggestions();
+  loadReels();
 }
 
 function showAuth() {
@@ -253,4 +254,83 @@ async function init() {
     showAuth();
   }
 }
+
+async function loadReels() {
+  const container = $("#reelsContainer");
+
+  try {
+    const reels = await api("/api/reels");
+
+    if (!reels.length) {
+      container.innerHTML =
+        '<div class="empty-state">No reels yet. Upload your first reel!</div>';
+      return;
+    }
+
+    container.innerHTML = reels.map(reel => `
+      <article class="reel-card">
+        <div class="reel-author">
+          <strong>@${escapeHTML(reel.username)}</strong>
+          <span>${timeAgo(reel.created_at)}</span>
+        </div>
+
+        <video controls playsinline preload="metadata">
+          <source src="${escapeHTML(reel.video_url)}">
+          Your browser does not support video.
+        </video>
+
+        <p>${escapeHTML(reel.caption || "")}</p>
+      </article>
+    `).join("");
+
+  } catch (error) {
+    container.innerHTML =
+      `<div class="empty-state">${escapeHTML(error.message)}</div>`;
+  }
+}
+
+$("#reelForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const video = form.elements.video.files[0];
+  const message = $("#reelMessage");
+
+  if (!video) {
+    message.textContent = "Please select a video.";
+    return;
+  }
+
+  if (video.size > 50 * 1024 * 1024) {
+    message.textContent = "Video must be smaller than 50 MB.";
+    return;
+  }
+
+  const formData = new FormData(form);
+
+  try {
+    message.textContent = "Uploading reel...";
+
+    const response = await fetch("/api/reels", {
+      method: "POST",
+      credentials: "same-origin",
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.message || "Upload failed.");
+    }
+
+    form.reset();
+    message.textContent = result.message;
+
+    await loadReels();
+    showToast("Reel uploaded successfully!");
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
 init();
